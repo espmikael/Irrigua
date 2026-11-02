@@ -819,7 +819,9 @@ html[data-theme=claro] .steps li{background:#F6F2E8}
   function render(){
     var all = db.plants.map(compute);
     var today = all.filter(function(c){ return c.due || c.ok; });
-    today.sort(function(a, b){ return b.lateDays - a.lateDays; });
+    // regadas vão para o fim; a que acabou de ser regada fica no lugar enquanto pergunta sobre a terra
+    function lateRank(c){ if (c.soilAsk && c.p.prevLast) { var pl = parse(c.p.prevLast); if (pl) return Math.max(0, diff(TODAY, pl) - c.iv); } return c.lateDays; }
+    today.sort(function(a, b){ return (a.ok && !a.soilAsk ? 1 : 0) - (b.ok && !b.soilAsk ? 1 : 0) || lateRank(b) - lateRank(a); });
     var done = today.filter(function(c){ return c.ok; }).length;
     var pending = today.length - done;
     var empty = !all.length;
