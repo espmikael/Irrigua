@@ -1,0 +1,202 @@
+{
+ "version": "2026-11-29-1",
+ "plants": [
+  {
+   "id": "m9eoyqo",
+   "sp": "afelandra",
+   "name": "Afelandra dos livros",
+   "room": "",
+   "tasks": {},
+   "interval": 4,
+   "light": "indireta",
+   "last": "2026-11-29",
+   "photo": "jardim/afelandra-livros.jpg",
+   "cover": "own",
+   "created": "2026-10-22",
+   "history": [
+    {
+     "d": "2026-11-29",
+     "skip": true
+    }
+   ],
+   "snooze": null
+  },
+  {
+   "id": "m3ksjaw",
+   "sp": "afelandra",
+   "name": "Afelandra da estante",
+   "room": "",
+   "tasks": {},
+   "interval": 4,
+   "light": "indireta",
+   "last": "2026-11-29",
+   "photo": "jardim/afelandra-estante.jpg",
+   "cover": "own",
+   "created": "2026-10-22",
+   "history": [
+    {
+     "d": "2026-11-29",
+     "skip": true
+    }
+   ],
+   "snooze": null
+  },
+  {
+   "id": "m1hyvpg",
+   "sp": "lirio",
+   "name": "Lírio-da-paz da estante",
+   "room": "",
+   "tasks": {},
+   "interval": 3,
+   "light": "indireta",
+   "last": "2026-11-29",
+   "photo": "jardim/lirio-estante.jpg",
+   "cover": "own",
+   "created": "2026-10-22",
+   "history": [
+    {
+     "d": "2026-11-29",
+     "skip": true
+    }
+   ],
+   "snooze": null
+  },
+  {
+   "id": "n3liriop",
+   "created": "2026-11-29",
+   "history": [
+    {
+     "d": "2026-11-29",
+     "skip": true
+    }
+   ],
+   "room": "",
+   "interval": 3,
+   "light": "indireta",
+   "name": "Lírio-da-paz da prateleira",
+   "sp": "lirio",
+   "last": "2026-11-29",
+   "photo": "jardim/lirio-prateleira.jpg",
+   "cover": "own",
+   "snooze": null
+  },
+  {
+   "id": "m2aqmcx",
+   "sp": "afelandra",
+   "name": "Afelandra da mesa",
+   "room": "",
+   "tasks": {},
+   "interval": 4,
+   "light": "indireta",
+   "last": "2026-11-29",
+   "photo": "jardim/afelandra-mesa.jpg",
+   "cover": "own",
+   "created": "2026-10-22",
+   "history": [
+    {
+     "d": "2026-11-29",
+     "skip": true
+    }
+   ],
+   "snooze": null
+  },
+  {
+   "id": "m6hrdub",
+   "sp": "kalanchoe",
+   "name": "Kalanchoe branca",
+   "room": "",
+   "tasks": {},
+   "interval": 8,
+   "light": "muita",
+   "last": "2026-11-29",
+   "photo": "jardim/kalanchoe-branca.jpg",
+   "cover": "own",
+   "created": "2026-10-22",
+   "history": [
+    {
+     "d": "2026-11-29",
+     "skip": true
+    }
+   ],
+   "snooze": null
+  },
+  {
+   "id": "m7hdtcy",
+   "sp": "lirio",
+   "name": "Lírio-da-paz da mesa",
+   "room": "",
+   "tasks": {},
+   "interval": 3,
+   "light": "indireta",
+   "last": "2026-11-29",
+   "photo": "jardim/lirio-mesa.jpg",
+   "cover": "own",
+   "created": "2026-10-22",
+   "history": [
+    {
+     "d": "2026-11-29",
+     "skip": true
+    }
+   ],
+   "snooze": null
+  },
+  {
+   "id": "n7anturi",
+   "created": "2026-11-29",
+   "history": [
+    {
+     "d": "2026-11-29",
+     "skip": true
+    }
+   ],
+   "room": "",
+   "interval": 4,
+   "light": "indireta",
+   "name": "Antúrio",
+   "sp": "anturio",
+   "last": "2026-11-29",
+   "photo": "jardim/anturio.jpg",
+   "cover": "own",
+   "snooze": null
+  },
+  {
+   "id": "m5wywsj",
+   "sp": "ficus-lyrata",
+   "name": "Ficus",
+   "room": "",
+   "tasks": {},
+   "interval": 7,
+   "light": "indireta",
+   "last": "2026-11-29",
+   "photo": "jardim/ficus.jpg",
+   "cover": "own",
+   "created": "2026-10-22",
+   "history": [
+    {
+     "d": "2026-11-29",
+     "skip": true
+    }
+   ],
+   "snooze": null
+  },
+  {
+   "id": "n9kalanc",
+   "created": "2026-11-29",
+   "history": [
+    {
+     "d": "2026-11-29",
+     "skip": true
+    }
+   ],
+   "room": "",
+   "interval": 8,
+   "light": "muita",
+   "name": "Kalanchoe rosa",
+   "sp": "kalanchoe",
+   "last": "2026-11-29",
+   "photo": "jardim/kalanchoe-rosa.jpg",
+   "cover": "own",
+   "snooze": null
+  }
+ ]
+}

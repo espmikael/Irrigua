@@ -1,7 +1,7 @@
 /* Irrigua — service worker
    Páginas: busca na internet primeiro (assim uma versão nova aparece logo) e usa a cópia guardada sem internet.
    Fotos, fontes e arquivos fixos: usa a cópia guardada e atualiza quando der. */
-var CACHE = 'irrigua-v15';
+var CACHE = 'irrigua-v16';
 var SHELL = [
   './', 'index.html', 'especies.js', 'conceito.html', 'icone.svg', 'manifest.webmanifest',
   'icon-192.png', 'icon-512.png',
@@ -28,7 +28,7 @@ self.addEventListener('fetch', function (e) {
   var isPhoto = /(^|\.)inaturalist\.org$|inaturalist-open-data\.s3\.amazonaws\.com$/.test(url.hostname) && url.hostname !== 'api.inaturalist.org';
   if (!sameOrigin && !isFont && !isPhoto) return;
 
-  var isPage = req.mode === 'navigate' || (sameOrigin && /\.(html|js|webmanifest)$/.test(url.pathname)) || url.pathname.endsWith('/');
+  var isPage = req.mode === 'navigate' || (sameOrigin && /\.(html|js|json|webmanifest)$/.test(url.pathname)) || url.pathname.endsWith('/');
   if (isPage) {
     e.respondWith(fetch(req).then(function (res) {
       var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); });

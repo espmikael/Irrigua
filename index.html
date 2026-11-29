@@ -1731,6 +1731,20 @@ html[data-theme=claro] .steps li{background:#F6F2E8}
   setInterval(function(){ if (document.visibilityState === 'visible' && !sheet.mode) { TODAY = startOf(new Date()); render(); } }, 10 * 60 * 1000);
 
   render();
+
+  // jardim publicado junto com o site (jardim.json): quando a versão muda, substitui o jardim deste aparelho.
+  // Assim o celular e o computador ficam com as mesmas plantas.
+  function syncSeed(){
+    if (!window.fetch) return;
+    fetch('jardim.json', { cache:'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+      if (!j || !j.version || !Array.isArray(j.plants) || cfg().seed === j.version) return;
+      var prev = db.plants;
+      db.plants = j.plants; cfg().seed = j.version;
+      if (!persist()) { db.plants = prev; return; }
+      render(); toast('Jardim atualizado: ' + j.plants.length + ' plantas');
+    }).catch(function(){});
+  }
+  syncSeed();
   if (location.hash === '#explorar') { history.replaceState(null, '', location.pathname); openSheet({ mode:'pick', q:'' }); }
 
   // app instalável e funcionando sem internet
