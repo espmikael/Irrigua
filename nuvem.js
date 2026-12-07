@@ -70,7 +70,7 @@
       if (!r.ok) {
         var m = msgErro(r);
         erro = /not.?confirmed/i.test(m) ? 'Confirme o e-mail da conta (pelo link que chegou) e depois entre aqui.'
-          : /invalid|credentials/i.test(m) ? 'E-mail ou senha incorretos.'
+          : /invalid|credentials/i.test(m) ? 'E-mail ou senha incorretos. A conta é a mesma do TreinoHoje; se o navegador preencheu outra senha, use "Receber link de acesso".'
           : /429|rate/i.test(m) ? 'Muitas tentativas. Espere um pouco.' : 'Não deu para entrar agora. Tente de novo em instantes.';
         tela(); return;
       }
@@ -100,6 +100,19 @@
     req('/auth/v1/recover?redirect_to=' + encodeURIComponent(NUVEM.site), { method: 'POST', body: JSON.stringify({ email: em }) }, false)
       .then(function () { A.toast('Se esse e-mail tiver conta, chega um link para criar uma senha nova'); })
       .catch(function () { erro = 'Sem conexão agora.'; tela(); });
+  }
+  // entrar sem senha: link de acesso por e-mail (só para quem já tem conta)
+  function linkAcesso(em) {
+    erro = '';
+    if (!em) { erro = 'Digite seu e-mail acima e toque em "Receber link de acesso" de novo.'; tela(); return; }
+    email = em;
+    req('/auth/v1/otp?redirect_to=' + encodeURIComponent(NUVEM.site), { method: 'POST', body: JSON.stringify({ email: em, create_user: false }) }, false).then(function (r) {
+      if (r.ok) { A.toast('Link enviado para ' + em + '. Abra o e-mail neste computador.'); return; }
+      var m = msgErro(r);
+      erro = /429|rate|seconds/i.test(m) ? 'Muitos pedidos. Espere um minuto antes de pedir outro link.'
+        : /not.?found|signups? not allowed|user/i.test(m) ? 'Não achei conta com esse e-mail. Use o mesmo e-mail do TreinoHoje.' : 'Não deu para mandar o link agora.';
+      tela();
+    }).catch(function () { erro = 'Sem conexão agora.'; tela(); });
   }
   function sair() {
     if (!confirm('Sair da conta? Seu jardim continua neste aparelho, e os lembretes param de chegar aqui.')) return;
@@ -291,13 +304,13 @@
   window.blocoNuvem = function () {
     if (!logado() && estado !== 'expirada') {
       return '<div id="nuvem-box" class="field"><span class="lbl">Conta</span>' +
-        '<p class="hint" style="margin:0">Entre com a mesma conta do TreinoHoje para ver o jardim igual no celular e no computador e receber os lembretes. Sem entrar, tudo continua funcionando só neste aparelho.</p>' +
+        '<p class="hint" style="margin:0">Entre com o mesmo e-mail e senha do TreinoHoje para ver o jardim igual no celular e no computador e receber os lembretes. Sem entrar, tudo continua funcionando só neste aparelho.</p>' +
         (form ? '<form class="nform" data-nuvem-form="' + modo + '">' +
           '<label class="nf"><span class="lbl">E-mail</span><input type="email" name="email" autocomplete="username" inputmode="email" value="' + esc(email) + '" required></label>' +
           '<label class="nf"><span class="lbl">Senha' + (modo === 'criar' ? ' (mínimo 6 caracteres)' : '') + '</span><input type="password" name="senha" autocomplete="' + (modo === 'criar' ? 'new-password' : 'current-password') + '" required></label>' +
           (erro ? '<p class="err" role="alert" style="margin:0">' + esc(erro) + '</p>' : '') +
           '<div class="row" style="justify-content:flex-start"><button type="submit" class="btn now">' + (modo === 'criar' ? 'Criar conta' : 'Entrar') + '</button><button type="button" class="btn plan" data-nuvem="cancelar">Cancelar</button></div>' +
-          '<p class="hint" style="margin:0">' + (modo === 'criar' ? 'Já tem conta? <button type="button" class="lnk" data-nuvem="modo-entrar">Entrar</button>' : 'Não tem conta? <button type="button" class="lnk" data-nuvem="modo-criar">Criar conta</button> · <button type="button" class="lnk" data-nuvem="esqueci">Esqueci a senha</button>') + '</p>' +
+          '<p class="hint" style="margin:0">' + (modo === 'criar' ? 'Já tem conta? <button type="button" class="lnk" data-nuvem="modo-entrar">Entrar</button>' : '<button type="button" class="lnk" data-nuvem="link">Receber link de acesso por e-mail</button> · <button type="button" class="lnk" data-nuvem="esqueci">Esqueci a senha</button> · <button type="button" class="lnk" data-nuvem="modo-criar">Criar conta</button>') + '</p>' +
           '</form>' : '<div class="row" style="justify-content:flex-start"><button type="button" class="btn now" data-nuvem="abrir">Entrar</button></div>') +
         '</div>';
     }
@@ -356,6 +369,7 @@
     if (a === 'abrir') { form = true; erro = ''; tela(); setTimeout(function () { var i = document.querySelector('[data-nuvem-form] input'); if (i) i.focus(); }, 0); }
     if (a === 'cancelar') { form = false; erro = ''; modo = 'entrar'; tela(); }
     if (a === 'esqueci') esqueci(f ? f.email.value.trim() : '');
+    if (a === 'link') linkAcesso(f ? f.email.value.trim() : '');
     if (a === 'modo-criar' || a === 'modo-entrar') { if (f) email = f.email.value.trim(); modo = a === 'modo-criar' ? 'criar' : 'entrar'; erro = ''; tela(); }
     if (a === 'agora') sincronizar(true);
     if (a === 'sair') sair();
