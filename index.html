@@ -340,6 +340,8 @@ html[data-theme=claro] .prow:hover,html[data-theme=claro] .prow:focus-visible{ba
 html[data-theme=claro] .field input[type=text],html[data-theme=claro] .field input[type=search],html[data-theme=claro] .field input[type=number],html[data-theme=claro] .field input[type=date],html[data-theme=claro] .sheet input[type=time]{background:#F1ECDF!important;border-color:#D8D0BE!important;color:#26331F!important;color-scheme:light!important}
 html[data-theme=claro] .seg button[aria-pressed=true] small{color:#D8D8BC}
 html[data-theme=claro] .tg{background:#D8D0BE}
+html[data-theme=claro] .tg[aria-pressed=true]{background:#4F6B2E}
+html[data-theme=claro] .tg[aria-pressed=true]::after{background:#FBF9F2}
 html[data-theme=claro] .banner{background:#FBF9F2;border-color:#E2DAD0}
 html[data-theme=claro] .banner.warn{background:#F6E4E0;border-color:#E8C2BC}
 html[data-theme=claro] .roombar{background:#F6E4E0;border-color:#E8C2BC}
@@ -409,6 +411,78 @@ html[data-theme=claro] .btn.all{background:#333A22;color:#F5F1E3}
 .inst-other summary{cursor:pointer;font-weight:600;padding:6px 0}
 .inst-other .steps{margin-top:8px}
 html[data-theme=claro] .steps li{background:#F6F2E8}
+
+/* conta e lembretes */
+.field input[type=email],.field input[type=password],.field input[type=time]{height:48px;padding:0 14px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--texto);font:inherit;width:100%;color-scheme:dark}
+html[data-theme=claro] .field input[type=email],html[data-theme=claro] .field input[type=password]{background:#F1ECDF;border-color:#D8D0BE;color:#26331F;color-scheme:light}
+.nform{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.nf{display:flex;flex-direction:column;gap:6px}
+.kv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;padding:12px 14px;border-radius:14px;background:var(--sup);overflow-wrap:anywhere}
+.lnk{background:none;border:none;padding:0;color:inherit;text-decoration:underline;font:inherit;font-weight:600;cursor:pointer}
+.lembs{display:flex;flex-direction:column;gap:10px;margin-top:10px;padding-top:14px;border-top:1px solid var(--linha)}
+.lemb{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--sup)}
+.lemb .t{flex:1;min-width:0}.lemb .t b{display:block;font-size:15px}.lemb .t span{font-size:12px;color:var(--sutil)}
+.lemb input[type=time]{width:108px;flex:none;height:44px;padding:0 10px}
+.lemb.off input{opacity:.45}
+html[data-theme=claro] .kv,html[data-theme=claro] .lemb{background:#F1ECDF}
+@media (max-width:480px){.lemb{flex-wrap:wrap}.lemb .t{flex-basis:calc(100% - 70px)}.lemb input[type=time]{flex:1;width:auto}}
+/* anel do dia */
+#today-count{display:inline-flex;align-items:center;gap:8px}
+.ring{position:relative;width:34px;height:34px;flex:none;display:inline-block}
+.ring svg{display:block;width:34px;height:34px}
+/* tudo regado */
+.allset{grid-column:1/-1;display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:22px;background:rgba(0,0,0,.22);color:#F5F1E3}
+html[data-theme=claro] .allset{background:#333A22}
+.allset h3{font-family:var(--serif);font-size:30px;font-weight:500;line-height:1.05;margin:0}
+.allset h3 em{color:#E5ABA4;font-weight:400}
+.allset .sub{font-size:13px;opacity:.8;margin-top:-6px}
+.allset .lbl{color:#A9B98A}
+.nx{display:flex;align-items:center;gap:12px}
+.nx .d{width:58px;flex:none}.nx .d b{display:block;font-size:14px}.nx .d span{font-size:11px;opacity:.75}
+.nx .fs{display:flex;flex:none}
+.nx .fs img,.nx .fs .phi{width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid #333A22;margin-right:-8px;background:#A9B98A;display:block}
+.nx .nm{font-size:13px;opacity:.88;margin-left:10px;min-width:0}
+/* ficha: números de relance e calendário */
+.qstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.qs{padding:12px 8px;border-radius:16px;background:var(--sup);text-align:center}
+.qs svg{width:20px;height:20px;color:var(--salvia)}
+.qs.warn svg{color:var(--atraso)}
+.qs b{display:block;font-size:15px;margin-top:2px}
+.qs span{font-size:11px;color:var(--sutil)}
+html[data-theme=claro] .qs{background:#F1ECDF}
+html[data-theme=claro] .qs svg{color:#4F6B2E}
+html[data-theme=claro] .qs.warn svg{color:#A5524A}
+.calbox{padding:16px;border-radius:20px;background:var(--sup);display:flex;flex-direction:column;gap:10px}
+html[data-theme=claro] .calbox{background:#F1ECDF}
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.calhead b{font-family:var(--serif);font-size:20px;font-weight:500;text-transform:capitalize}
+.calnav{display:flex;gap:6px}
+.calnav button{width:36px;height:36px;border-radius:50%;border:1px solid var(--linha2);background:transparent;color:inherit;display:flex;align-items:center;justify-content:center}
+.calnav button:disabled{opacity:.3}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal .h{font-size:10px;font-weight:700;color:var(--sutil);text-align:center}
+.cal .c{height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:12px;box-sizing:border-box}
+.cal .c.w{background:var(--salvia);color:var(--salvia-tinta);font-weight:700}
+.cal .c.e{background:var(--rosa);color:var(--rosa-tinta);font-weight:700}
+.cal .c.nx{border:1.5px dashed var(--rosa);color:var(--rosa);font-weight:700}
+.cal .c.t{box-shadow:inset 0 0 0 2px currentColor}
+.cal .c.f{opacity:.55}
+html[data-theme=claro] .cal .c.w{background:#4F6B2E;color:#FBF9F2}
+html[data-theme=claro] .cal .c.e{background:#A5524A;color:#FBF9F2}
+html[data-theme=claro] .cal .c.nx{border-color:#A5524A;color:#A5524A}
+.calleg{display:flex;flex-wrap:wrap;gap:14px;font-size:11px;color:var(--sutil)}
+.calleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;box-sizing:border-box}
+.calleg .lw{background:var(--salvia)}.calleg .le{background:var(--rosa)}.calleg .lx{border:1.5px dashed var(--rosa)}
+html[data-theme=claro] .calleg .lw{background:#4F6B2E}html[data-theme=claro] .calleg .le{background:#A5524A}html[data-theme=claro] .calleg .lx{border-color:#A5524A}
+/* vaso */
+.seg3{display:flex;padding:4px;gap:4px;border-radius:999px;background:var(--sup)}
+.seg3 button{flex:1;min-height:42px;border-radius:999px;border:none;background:transparent;color:var(--sutil);font:inherit;font-weight:700;font-size:14px}
+.seg3 button[aria-pressed=true]{background:var(--salvia);color:var(--salvia-tinta)}
+html[data-theme=claro] .seg3{background:#EAE4D3}
+html[data-theme=claro] .seg3 button[aria-pressed=true]{background:#FBF9F2;color:#26331F;box-shadow:0 1px 4px rgba(38,51,31,.15)}
+.btn.early{border:1.5px solid var(--rosa);background:transparent;color:var(--rosa)}
+html[data-theme=claro] .btn.early{border-color:#A5524A;color:#A5524A}
+.panel.today.flash{box-shadow:0 0 0 3px var(--rosa);transition:box-shadow .6s}
 </style>
 </head>
 <body>
@@ -503,7 +577,7 @@ html[data-theme=claro] .steps li{background:#F6F2E8}
 
 <footer>
   <div class="wrap">
-    <span>Irrigua · seus dados ficam salvos só neste aparelho.</span>
+    <span id="rodape-txt">Irrigua · seus dados ficam salvos só neste aparelho.</span>
     <span class="row" style="justify-content:flex-end">
       <button class="mini" type="button" id="exportar">Exportar backup</button>
       <span class="mini filebtn" style="display:inline-flex;align-items:center">Importar backup<input type="file" id="importar" accept="application/json,.json" aria-label="Importar backup"></span>
@@ -604,6 +678,11 @@ html[data-theme=claro] .steps li{background:#F6F2E8}
     return { v:1, plants:[] };
   }
   function persist(){
+    if (!persistLocal()) return false;
+    if (window.nuvemMudou) window.nuvemMudou();
+    return true;
+  }
+  function persistLocal(){
     try { localStorage.setItem(KEY, JSON.stringify(db)); return true; }
     catch (e) { toast('Não deu para salvar: o espaço do navegador acabou. Tente uma foto menor.'); return false; }
   }
@@ -626,7 +705,16 @@ html[data-theme=claro] .steps li{background:#F6F2E8}
 
   // modo inverno: regas 30% mais espaçadas
   var WINTER = 1.3;
-  function effInterval(p){ return cfg().winter ? Math.max(1, Math.round(p.interval * WINTER)) : p.interval; }
+  // vaso apertado bebe mais rápido; folgado segura água (mesma conta no servidor dos lembretes)
+  var POT = {
+    apertado: { label:'Apertado', factor:0.75, title:'Raízes apertadas bebem rápido', text:'Com o vaso pequeno para o tamanho dela, a terra seca antes. A Irrigua encurta a rega em cerca de 25%. Um vaso 3 a 5 cm mais largo resolve.' },
+    medida:   { label:'Na medida', factor:1, title:'Tudo certo', text:'Mantém o ritmo combinado, ajustado pelo que você contar nas regas.' },
+    folgado:  { label:'Folgado', factor:1.25, title:'A terra demora a secar', text:'Muito substrato segura água. A Irrigua espaça a rega em cerca de 25%. Vale conferir com o dedo antes.' }
+  };
+  function effInterval(p){
+    var f = (cfg().winter ? WINTER : 1) * ((POT[p.pot] || POT.medida).factor);
+    return f === 1 ? p.interval : Math.max(1, Math.round(p.interval * f));
+  }
   function everyText(c){ return 'A cada ' + c.iv + (c.iv === 1 ? ' dia' : ' dias'); }
 
   // outros cuidados
@@ -654,6 +742,18 @@ html[data-theme=claro] .steps li{background:#F6F2E8}
     var step = Math.max(1, Math.round(p.interval * 0.2)), to = null, why = '';
     if (h[0].soil === 'umida' && h[1].soil === 'umida') { to = Math.min(90, p.interval + step); why = 'a terra ainda estava úmida nas duas últimas regas'; }
     else if (h[0].soil === 'seca' && h[1].soil === 'seca') { to = Math.max(1, p.interval - step); why = 'a terra estava muito seca nas duas últimas regas'; }
+    if (!to) {
+      // ritmo: ela pediu água antes do dia em pelo menos 2 das últimas 4 regas
+      var last4 = (p.history || []).filter(function(x){ return !p.adjustedAt || x.d > p.adjustedAt; }).slice(-4);
+      var asked = last4.filter(function(x){ return x.asked; }).length;
+      if (asked >= 2 && last4.length >= 3) {
+        var ds = last4.map(function(x){ return parse(x.d); }).filter(Boolean), gaps = [];
+        for (var i = 1; i < ds.length; i++) gaps.push(diff(ds[i], ds[i - 1]));
+        gaps.sort(function(a, b){ return a - b; });
+        var med = gaps[Math.floor(gaps.length / 2)], eff = effInterval(p);
+        if (med >= 1 && med < eff) { to = Math.max(1, Math.round(med * p.interval / eff)); why = 'ela pediu água antes do dia em ' + asked + ' das últimas ' + last4.length + ' regas'; }
+      }
+    }
     if (!to || to === p.interval || p.sugDismiss === to) return null;
     return { to:to, why:why };
   }
@@ -722,8 +822,9 @@ html[data-theme=claro] .steps li{background:#F6F2E8}
   function find(id){ for (var i = 0; i < db.plants.length; i++) if (db.plants[i].id === id) return db.plants[i]; return null; }
 
   function popToday(p){ if (p.history && p.history.length && p.history[p.history.length - 1].d === iso(TODAY)) p.history.pop(); }
-  function toggleWater(id){
+  function toggleWater(id, asked){
     var p = find(id); if (!p) return;
+    var wasDue = compute(p).due;
     if (p.last === iso(TODAY)) {
       if (p.prevLast) { p.last = p.prevLast; delete p.prevLast; if (p.prevSnooze) p.snooze = p.prevSnooze; delete p.prevSnooze; popToday(p); persist(); hideToast(); render(); }
       else toast(nameOf(p) + ' já está marcada como regada hoje');
@@ -733,11 +834,14 @@ html[data-theme=claro] .steps li{background:#F6F2E8}
     p.prevLast = prev; p.last = iso(TODAY);
     if (prevSnooze) { p.prevSnooze = prevSnooze; delete p.snooze; }
     if (!Array.isArray(p.history)) p.history = [];
-    popToday(p); p.history.push({ d:iso(TODAY) });
-    if (p.history.length > 40) p.history = p.history.slice(-40);
+    var entry = { d:iso(TODAY) };
+    if (!wasDue) entry.early = true;
+    if (asked) entry.asked = true;
+    popToday(p); p.history.push(entry);
+    if (p.history.length > 60) p.history = p.history.slice(-60);
     markJust([p.id]);
     persist();
-    toast(nameOf(p) + ' regada', function(){ p.last = prev; delete p.prevLast; if (prevSnooze) p.snooze = prevSnooze; delete p.prevSnooze; popToday(p); persist(); render(); });
+    toast(asked ? 'Anotado: ' + nameOf(p) + ' pediu água antes' : nameOf(p) + ' regada', function(){ p.last = prev; delete p.prevLast; if (prevSnooze) p.snooze = prevSnooze; delete p.prevSnooze; popToday(p); persist(); render(); });
     render();
   }
   var justIds = {}, justTimer = null;
@@ -755,7 +859,7 @@ html[data-theme=claro] .steps li{background:#F6F2E8}
       p.prevLast = p.last; p.last = iso(TODAY);
       if (p.snooze) { p.prevSnooze = p.snooze; delete p.snooze; }
       if (!Array.isArray(p.history)) p.history = [];
-      popToday(p); p.history.push({ d:iso(TODAY) });
+      popToday(p); p.history.push({ d:iso(TODAY), skip:true });   // em lote, sem perguntar da terra de cada uma
     });
     markJust(list.map(function(p){ return p.id; }));
     persist(); render();
@@ -810,6 +914,7 @@ html[data-theme=claro] .steps li{background:#F6F2E8}
   var I_CAM = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 
   function btnFor(c, compact){
+    if (!c.ok && !c.due) return '<button class="btn early" type="button" data-early="' + c.p.id + '">Pediu água antes</button>';
     var cls = c.ok ? 'done' : (c.due ? (compact ? 'go' : 'now') : 'plan');
     var lbl = c.ok ? (compact ? 'Regada' : 'Regada hoje') : (c.due ? (compact ? 'Reguei' : 'Reguei agora') : 'Registrar rega');
     return '<button class="btn ' + cls + '" type="button" data-water="' + c.p.id + '">' + (c.ok ? I_CHECK : '') + lbl + '</button>';
@@ -833,7 +938,9 @@ html[data-theme=claro] .steps li{background:#F6F2E8}
     document.getElementById('plant-count').innerHTML = empty ? 'Seu jardim ainda está vazio' : (all.length + (all.length === 1 ? ' planta' : ' plantas') + ' no seu jardim') +
       (cfg().winter ? '<span class="wint">' + LUZ.sombra.icon.replace('<svg ', '<svg width="12" height="12" ') + 'modo inverno</span>' : '');
     renderBanners(all);
-    document.getElementById('today-count').textContent = today.length ? done + ' de ' + today.length + ' feitas' : '';
+    var ringC = 2 * Math.PI * 14, ringF = today.length ? done / today.length : 0;
+    document.getElementById('today-count').innerHTML = today.length ? '<span class="ring" aria-hidden="true"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="14" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="5"/>' +
+      '<circle cx="17" cy="17" r="14" fill="none" stroke="' + (pending ? 'currentColor' : '#A9B98A') + '" stroke-width="5" stroke-linecap="round" stroke-dasharray="' + (ringC * ringF).toFixed(1) + ' ' + ringC.toFixed(1) + '" transform="rotate(-90 17 17)"/></svg></span>' + done + ' de ' + today.length + ' feitas' : '';
 
     var w = '';
     for (var i = 0; i < 7; i++) {
@@ -857,8 +964,11 @@ html[data-theme=claro] .steps li{background:#F6F2E8}
     }).join('');
     var careToday = [];
     all.forEach(function(c){ c.tasks.forEach(function(k){ if (k.due || k.ok) careToday.push({ c:c, k:k }); }); });
-    if (today.length && pending === 0) t += '<p class="thanks">Tudo regado por hoje. Seu jardim agradece.</p>';
-    if (!today.length) t = '<p class="thanks">' + (empty ? 'Adicione uma planta e as regas aparecem aqui.' : 'Nenhuma rega para hoje.') + '</p>';
+    if (!empty && pending === 0) {
+      var allset = allSetHtml(all, today.length > 0);
+      t = today.length ? allset + t : allset;
+    }
+    if (empty) t = '<p class="thanks">Adicione uma planta e as regas aparecem aqui.</p>';
     var ct = '';
     if (careToday.length) {
       ct = '<div class="lbl muted" style="margin-top:6px">Outros cuidados</div>' + careToday.map(function(x){
@@ -964,6 +1074,23 @@ html[data-theme=claro] .steps li{background:#F6F2E8}
     if (sheet.mode === 'info') renderSheet();
   }
 
+  // "tudo regado": em vez da lista vazia, as próximas regas
+  function allSetHtml(all, watered){
+    var groups = {};
+    all.forEach(function(c){ var k = diff(c.next, TODAY); if (k >= 1) (groups[k] = groups[k] || []).push(c); });
+    var keys = Object.keys(groups).map(Number).sort(function(a, b){ return a - b; }).slice(0, 3);
+    var rows = keys.map(function(k){
+      var g = groups[k], d = add(TODAY, k);
+      var names = g.length > 2 ? g.length + ' plantas' : g.map(function(c){ return c.name; }).join(' e ');
+      return '<div class="nx"><div class="d"><b>' + (k === 1 ? 'Amanhã' : DOW[d.getDay()].charAt(0).toUpperCase() + DOW[d.getDay()].slice(1)) + '</b><span>' + d.getDate() + ' ' + MES[d.getMonth()] + '</span></div>' +
+        '<div class="fs">' + g.slice(0, 3).map(function(c){ return c.cover ? '<img src="' + esc(c.cover) + '" alt="">' : '<span class="phi"></span>'; }).join('') + '</div>' +
+        '<div class="nm">' + esc(names) + '</div></div>';
+    }).join('');
+    return '<div class="allset"><h3>' + (watered ? 'Tudo regado.<br><em>Pode ir viver.</em>' : 'Nenhuma rega hoje.<br><em>Aproveita o dia.</em>') + '</h3>' +
+      '<div class="sub">' + all.length + (all.length === 1 ? ' planta em dia' : ' plantas em dia') + '</div>' +
+      (rows ? '<span class="lbl">Próximas regas</span>' + rows : '') + '</div>';
+  }
+
   // ---------- folha: ficha (info) e formulário (adicionar/editar) ----------
   var sheet = { mode:null };
   var overlay = document.getElementById('overlay');
@@ -972,6 +1099,7 @@ html[data-theme=claro] .steps li{background:#F6F2E8}
 
   function openSheet(s){
     if (!sheet.mode) lastFocus = document.activeElement;
+    if (s.mode === 'info') s.calOff = 0;
     sheet = s; renderSheet();
     overlay.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -1013,7 +1141,7 @@ html[data-theme=claro] .steps li{background:#F6F2E8}
       '<div class="body"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px"><div style="min-width:0">' +
       '<h2 style="font-weight:600;font-size:34px;line-height:1.05;overflow-wrap:anywhere">' + esc(c.name) + '</h2>' +
       (s ? '<p class="sci" style="font-size:15px;margin-top:4px">' + esc(c.p.name && c.p.name.trim() && c.p.name.trim() !== s.name ? s.name + ' · ' + s.sci : s.sci) + '</p>' : '') + '</div>' +
-      '<button class="close" type="button" data-close aria-label="Fechar">' + I_X + '</button></div>' + tagsHtml(s).replace('class="tags"', 'class="tags" style="margin-top:-6px"') + light + facts +
+      '<button class="close" type="button" data-close aria-label="Fechar">' + I_X + '</button></div>' + quickStats(c) + facts +
       (s && c.cover && c.cover === spPhoto(s) && spCredit(s) ? '<p class="credit" style="margin:0">' + spCredit(s) + '</p>' : '') +
       (c.sugg ? '<div class="sugg"><span>Sugestão: regar a cada <b>' + c.sugg.to + ' dias</b>, em vez de ' + p.interval + ', porque ' + c.sugg.why + '.</span>' +
         '<span class="row"><button class="mini" type="button" data-sugg-apply="' + p.id + '">Aplicar</button><button class="mini" type="button" data-sugg-skip="' + p.id + '">Manter ' + p.interval + '</button></span></div>' : '') +
@@ -1022,25 +1150,53 @@ html[data-theme=claro] .steps li{background:#F6F2E8}
         return '<span>' + esc(k.def.label) + ' a cada ' + k.t.interval + ' dias: <b class="' + (k.due ? 'due' : '') + '">' + (k.ok ? 'feito hoje' : (k.due ? 'hoje' : 'próximo ' + fmt(k.next))) + '</b></span>';
       }).join('') + '</div></div>' : '') +
       '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--linha);padding-top:16px">' +
-      '<span class="muted" style="font-size:13px">' + everyText(c) + (c.iv !== p.interval ? ' (inverno)' : '') + ' · ' + (c.late ? lateText(c.lateDays).toLowerCase() : (c.snoozed ? 'adiada para ' : 'próxima ') + fmt(c.next)) + '</span>' +
+      '<span class="muted" style="font-size:13px">' + everyText(c) + (c.iv !== p.interval ? ' (' + [cfg().winter ? 'inverno' : '', p.pot && p.pot !== 'medida' ? 'vaso ' + POT[p.pot].label.toLowerCase() : ''].filter(Boolean).join(', ') + ')' : '') + ' · ' + (c.late ? lateText(c.lateDays).toLowerCase() : (c.snoozed ? 'adiada para ' : 'próxima ') + fmt(c.next)) + '</span>' +
       '<span class="row" style="justify-content:flex-end">' + (s ? '<button class="btn plan" type="button" data-share data-share-plant="' + p.id + '" aria-label="Compartilhar a ficha de ' + esc(c.name) + '">' + I_SHARE + '</button>' : '') + '<button class="btn plan" type="button" data-edit="' + p.id + '">Editar</button>' +
       (c.due ? '<button class="snz" type="button" data-snooze="' + p.id + '">' + I_SNOOZE + 'Adiar 1 dia</button>' : '') + btnFor(c, false) + '</span></div></div>';
   }
+  function quickStats(c){
+    var p = c.p, s = c.s;
+    var drop = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 C12 3 5.5 10.5 5.5 14.5 a6.5 6.5 0 0 0 13 0 C18.5 10.5 12 3 12 3Z"/></svg>';
+    var sun = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg>';
+    var lightLbl = p.light && LIGHT[p.light] ? LIGHT[p.light].label.replace(' luz', '').replace('Luz ', '') : (s && s.luz && LUZ[s.luz] ? LUZ[s.luz].label : '—');
+    var pet = s && typeof s.petSafe === 'boolean' ? (s.petSafe ? ['Pet friendly', ''] : ['Tóxica', ' warn']) : ['—', ''];
+    return '<div class="qstats"><div class="qs">' + drop + '<b>' + c.iv + (c.iv === 1 ? ' dia' : ' dias') + '</b><span>rega' + (c.iv !== p.interval ? ' (ajustada)' : '') + '</span></div>' +
+      '<div class="qs">' + sun + '<b>' + esc(lightLbl.charAt(0).toUpperCase() + lightLbl.slice(1)) + '</b><span>luz</span></div>' +
+      '<div class="qs' + pet[1] + '">' + PAW + '<b>' + pet[0] + '</b><span>pets</span></div></div>';
+  }
   function histHtml(p){
-    var h = lastWaterings(p, 6);
-    if (!h.length) return '<div><div class="lbl muted">Histórico de regas</div><p class="hint" style="margin:6px 0 0">As regas que você marcar aparecem aqui.</p></div>';
-    var all = (p.history || []).map(function(x){ return parse(x.d); }).filter(Boolean);
-    var avg = '';
-    if (all.length >= 3) {
-      var gaps = []; for (var i = 1; i < all.length; i++) gaps.push(diff(all[i], all[i - 1]));
+    var hist = p.history || [];
+    var off = sheet.calOff || 0;
+    var base = new Date(TODAY.getFullYear(), TODAY.getMonth() + off, 1);
+    var first = hist.length ? parse(hist[0].d) : TODAY;
+    var canBack = first && (base.getFullYear() > first.getFullYear() || (base.getFullYear() === first.getFullYear() && base.getMonth() > first.getMonth()));
+    var byDay = {};
+    hist.forEach(function(x){ byDay[x.d] = x; });
+    var c = compute(p), nextIso = c.ok || !c.due ? iso(c.next) : '';
+    var days = new Date(base.getFullYear(), base.getMonth() + 1, 0).getDate();
+    var cells = ['D','S','T','Q','Q','S','S'].map(function(l){ return '<span class="h">' + l + '</span>'; }).join('');
+    for (var i = 0; i < base.getDay(); i++) cells += '<span></span>';
+    var inMonth = 0;
+    for (var d = 1; d <= days; d++) {
+      var dt = new Date(base.getFullYear(), base.getMonth(), d), k = iso(dt), x = byDay[k];
+      var cls = 'c' + (x ? (x.asked ? ' e' : ' w') : (k === nextIso ? ' nx' : '')) + (k === iso(TODAY) ? ' t' : '') + (!x && dt > TODAY && k !== nextIso ? ' f' : '');
+      if (x) inMonth++;
+      cells += '<span class="' + cls + '"' + (x ? ' title="Regada' + (x.asked ? ': pediu água antes' : '') + (x.soil ? ', terra ' + SOIL[x.soil].toLowerCase() : '') + '"' : '') + '>' + d + '</span>';
+    }
+    var dates = hist.map(function(x){ return parse(x.d); }).filter(Boolean), avg = '';
+    if (dates.length >= 3) {
+      var gaps = []; for (var j = 1; j < dates.length; j++) gaps.push(diff(dates[j], dates[j - 1]));
       gaps = gaps.slice(-6);
       var m = Math.round(gaps.reduce(function(a, b){ return a + b; }, 0) / gaps.length);
-      avg = '<p class="hint" style="margin:8px 0 0">Na prática, você tem regado a cada <b>' + m + (m === 1 ? ' dia' : ' dias') + '</b>.</p>';
+      avg = '<p class="hint" style="margin:0">Combinado: a cada <b>' + c.iv + '</b> · na prática: a cada <b>' + m + (m === 1 ? ' dia' : ' dias') + '</b>.</p>';
     }
-    return '<div><div class="lbl muted">Histórico de regas</div><ul class="hist" style="margin-top:6px">' + h.map(function(x){
-      var d = parse(x.d), ago = diff(TODAY, d);
-      return '<li><span>' + fmt(d) + ' · ' + (ago === 0 ? 'hoje' : (ago === 1 ? 'ontem' : 'há ' + ago + ' dias')) + '</span><span>' + (x.soil ? 'terra ' + SOIL[x.soil].toLowerCase() : '') + '</span></li>';
-    }).join('') + '</ul>' + avg + '</div>';
+    var asked = hist.slice(-6).filter(function(x){ return x.asked; }).length;
+    return '<div class="calbox"><div class="calhead"><b>' + MESL[base.getMonth()] + (base.getFullYear() !== TODAY.getFullYear() ? ' ' + base.getFullYear() : '') + '</b>' +
+      '<span class="calnav"><button type="button" data-cal="-1" aria-label="Mês anterior"' + (canBack ? '' : ' disabled') + '>' + I_BACK + '</button>' +
+      '<button type="button" data-cal="1" aria-label="Próximo mês"' + (off < 1 ? '' : ' disabled') + '>' + I_BACK.replace('M15 5 L8 12 L15 19', 'M9 5 L16 12 L9 19') + '</button></span></div>' +
+      '<div class="cal">' + cells + '</div>' +
+      '<div class="calleg"><span><i class="lw"></i>regou</span><span><i class="le"></i>pediu água antes</span><span><i class="lx"></i>próxima</span></div>' +
+      (hist.length ? avg + (asked ? '<p class="hint" style="margin:0">Pediu água antes do dia ' + asked + (asked === 1 ? ' vez' : ' vezes') + ' nas últimas regas.</p>' : '') : '<p class="hint" style="margin:0">As regas que você marcar aparecem aqui.</p>') + '</div>';
   }
 
   function speciesRow(s){
@@ -1073,12 +1229,12 @@ html[data-theme=claro] .steps li{background:#F6F2E8}
   function formFromPlant(p){
     return { mode:'form', edit:true, id:p.id, sp:p.sp || null, name:p.name || '', interval:p.interval, touched:true,
       light:p.light || 'indireta', last:p.last, photo:p.photo || null, cover:p.cover || (p.photo ? 'own' : 'species'), confirmDel:false, error:'',
-      room:p.room || '', tasks:tasksForm(p.tasks) };
+      room:p.room || '', tasks:tasksForm(p.tasks), pot:p.pot || 'medida' };
   }
   function newForm(spId, q){
     var s = sp(spId);
     return { mode:'form', edit:false, id:null, sp:spId || null, name:spId ? '' : (q || ''), interval:s ? suggest(s, 'indireta') : 7, touched:!s,
-      light:'indireta', last:iso(TODAY), photo:null, cover:'species', confirmDel:false, error:'', q:q || '', room:roomFilter && roomFilter !== '__none' ? roomFilter : '', tasks:tasksForm(null) };
+      light:'indireta', last:iso(TODAY), photo:null, cover:'species', confirmDel:false, error:'', q:q || '', room:roomFilter && roomFilter !== '__none' ? roomFilter : '', tasks:tasksForm(null), pot:'medida' };
   }
 
   function syncForm(){
@@ -1133,6 +1289,11 @@ html[data-theme=claro] .steps li{background:#F6F2E8}
 
     html += '<div class="field"><span class="lbl">Quanta luz o cantinho recebe?</span><div class="seg" role="group" aria-label="Luz">' + lights + '</div></div>';
 
+    var pot = POT[f.pot] || POT.medida;
+    html += '<div class="field"><span class="lbl">O vaso, para o tamanho dela</span><div class="seg3" role="group" aria-label="Tamanho do vaso">' +
+      Object.keys(POT).map(function(k){ return '<button type="button" data-pot="' + k + '" aria-pressed="' + ((f.pot || 'medida') === k) + '">' + POT[k].label + '</button>'; }).join('') +
+      '</div><span class="hint"><b>' + pot.title + '.</b> ' + pot.text + '</span></div>';
+
     html += '<div class="field"><label for="f-int" class="lbl">Regar a cada</label><div class="inline">' +
       '<input id="f-int" type="number" inputmode="numeric" min="1" max="90" value="' + esc(f.interval) + '"><span>dias</span>' +
       (s && f.touched && Number(f.interval) !== sugg ? '<button class="mini" type="button" data-use-sugg>Usar sugestão (' + sugg + ')</button>' : '') + '</div>' +
@@ -1176,19 +1337,19 @@ html[data-theme=claro] .steps li{background:#F6F2E8}
       if (t.on) tasks[k] = { on:true, interval:parseInt(t.interval, 10), last:(prev && prev.last) || iso(TODAY) };
       else if (prev) tasks[k] = { on:false, interval:prev.interval, last:prev.last };
     });
-    var data = { sp:f.sp, name:name, room:String(f.room || '').trim(), tasks:tasks, interval:interval, light:f.light, last:iso(last), photo:f.photo || null, cover:(f.photo && f.cover === 'own') || (f.photo && !spPhoto(s)) ? 'own' : 'species' };
+    var data = { pot:f.pot && f.pot !== 'medida' ? f.pot : undefined, sp:f.sp, name:name, room:String(f.room || '').trim(), tasks:tasks, interval:interval, light:f.light, last:iso(last), photo:f.photo || null, cover:(f.photo && f.cover === 'own') || (f.photo && !spPhoto(s)) ? 'own' : 'species' };
     var backup = JSON.stringify(db);
     var shownName;
     if (f.edit) {
       var p = find(f.id); if (!p) return closeSheet();
       var lastChanged = p.last !== data.last;
-      Object.keys(data).forEach(function(k){ p[k] = data[k]; });
+      Object.keys(data).forEach(function(k){ if (data[k] === undefined) delete p[k]; else p[k] = data[k]; });
       delete p.prevLast;
       if (lastChanged) { delete p.snooze; if (Array.isArray(p.history) && p.history.length) p.history = p.history.filter(function(x){ return x.d <= data.last; }); }
       if (p.sugDismiss && p.sugDismiss === interval) delete p.sugDismiss;
       shownName = nameOf(p);
     } else {
-      data.id = uid(); data.created = iso(TODAY); data.history = [];
+      data.id = uid(); data.created = iso(TODAY); data.history = []; if (!data.pot) delete data.pot;
       db.plants.push(data);
       shownName = nameOf(data);
     }
@@ -1204,8 +1365,9 @@ html[data-theme=claro] .steps li{background:#F6F2E8}
     for (var i = 0; i < db.plants.length; i++) if (db.plants[i].id === f.id) idx = i;
     if (idx < 0) return closeSheet();
     var removed = db.plants.splice(idx, 1)[0];
+    db.apagados = (db.apagados || []).concat(removed.id).slice(-300);
     persist(); closeSheet(); render();
-    toast(nameOf(removed) + ' saiu do jardim', function(){ db.plants.splice(idx, 0, removed); persist(); render(); });
+    toast(nameOf(removed) + ' saiu do jardim', function(){ db.plants.splice(idx, 0, removed); db.apagados = (db.apagados || []).filter(function(x){ return x !== removed.id; }); persist(); render(); });
   }
 
   // foto: reduz para no máximo 720 px e JPEG, para caber no armazenamento do navegador
@@ -1563,13 +1725,14 @@ html[data-theme=claro] .steps li{background:#F6F2E8}
     var demos = db.plants.filter(function(p){ return p.demo; }).length;
     sheetEl.innerHTML = '<div class="body">' +
       '<div class="fhead"><h2>Ajustes</h2><button class="close" type="button" data-close aria-label="Fechar">' + I_X + '</button></div>' +
+      (window.blocoNuvem ? window.blocoNuvem() : '') +
       '<div class="switch"><div class="t"><b>Modo inverno</b><span>Espaça as regas em cerca de 30% nos meses frios. Uma planta de 7 dias passa para 9. Desligue quando o calor voltar.</span></div>' +
       '<button class="tg" type="button" data-winter-toggle aria-pressed="' + !!st.winter + '" aria-label="Modo inverno"></button></div>' +
-      '<div class="field"><span class="lbl">Lembrete diário no calendário</span>' +
+      (window.nuvemPushAtivo && window.nuvemPushAtivo() ? '' : '<div class="field"><span class="lbl">Lembrete diário no calendário</span>' +
       '<p class="hint" style="margin:0">Cria um evento que se repete todo dia no calendário do seu celular, com notificação, para você lembrar de abrir a Irrigua. Ele não sabe quais plantas estão com sede: só te chama para olhar o jardim.</p>' +
       '<div class="inline"><label for="s-time" class="sr">Horário do lembrete</label><input id="s-time" type="time" value="' + esc(st.remindTime || '08:00') + '" style="height:48px;padding:0 14px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--texto);font:inherit;color-scheme:dark">' +
-      '<button class="btn plan" type="button" data-ics>Adicionar ao calendário</button></div></div>' +
-      '<div class="field"><span class="lbl">Backup</span><p class="hint" style="margin:0">' + (st.lastBackup ? 'Último backup: ' + fmt(parse(st.lastBackup)) + '.' : 'Você ainda não salvou nenhum backup.') + ' Os dados ficam só neste aparelho.</p>' +
+      '<button class="btn plan" type="button" data-ics>Adicionar ao calendário</button></div></div>') +
+      '<div class="field"><span class="lbl">Backup</span><p class="hint" style="margin:0">' + (st.lastBackup ? 'Último backup: ' + fmt(parse(st.lastBackup)) + '.' : 'Você ainda não salvou nenhum backup.') + (window.nuvemLogado && window.nuvemLogado() ? ' Com a conta conectada, o jardim também fica salvo na nuvem.' : ' Os dados ficam só neste aparelho.') + '</p>' +
       '<div class="row" style="justify-content:flex-start"><button class="btn plan" type="button" data-backup-now>Exportar backup</button>' +
       '<span class="btn plan filebtn">Importar backup<input type="file" id="importar2" accept="application/json,.json" aria-label="Importar backup"></span></div></div>' +
       (isStandalone() ? '' : '<div class="field"><span class="lbl">App no celular</span><p class="hint" style="margin:0">Coloque a Irrigua na tela inicial do celular, como um app.</p><div class="row" style="justify-content:flex-start"><button class="btn plan" type="button" data-install>Como instalar</button></div></div>') +
@@ -1647,6 +1810,9 @@ html[data-theme=claro] .steps li{background:#F6F2E8}
   document.addEventListener('click', function(e){
     var el;
     if ((el = e.target.closest('[data-water]'))) { toggleWater(el.getAttribute('data-water')); return; }
+    if ((el = e.target.closest('[data-early]'))) { toggleWater(el.getAttribute('data-early'), true); return; }
+    if ((el = e.target.closest('[data-cal]'))) { sheet.calOff = (sheet.calOff || 0) + Number(el.getAttribute('data-cal')); renderSheet(); return; }
+    if ((el = e.target.closest('[data-pot]'))) { syncForm(); sheet.pot = el.getAttribute('data-pot'); renderForm(); return; }
     if ((el = e.target.closest('[data-water-room]'))) { waterRoom(el.getAttribute('data-water-room')); return; }
     if (e.target.closest('[data-water-all]')) { waterAll(); return; }
     if ((el = e.target.closest('[data-set-theme]'))) { setTheme(el.getAttribute('data-set-theme')); return; }
@@ -1738,6 +1904,7 @@ html[data-theme=claro] .steps li{background:#F6F2E8}
     if (!window.fetch) return;
     fetch('jardim.json', { cache:'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
       if (!j || !j.version || !Array.isArray(j.plants) || cfg().seed === j.version) return;
+      if (window.nuvemLogado && window.nuvemLogado()) { cfg().seed = j.version; persistLocal(); return; }
       var prev = db.plants;
       db.plants = j.plants; cfg().seed = j.version;
       if (!persist()) { db.plants = prev; return; }
@@ -1745,6 +1912,21 @@ html[data-theme=claro] .steps li{background:#F6F2E8}
     }).catch(function(){});
   }
   syncSeed();
+
+  window.IRRIGUA = {
+    db: function(){ return db; },
+    aplicar: function(d){ db = d; persistLocal(); render(); if (sheet.mode === 'settings') renderSettings(); else if (sheet.mode === 'info') renderSheet(); },
+    salvar: function(){ persist(); },
+    salvarLocal: function(){ persistLocal(); render(); },
+    refresh: function(){ render(); if (sheet.mode === 'settings') renderSettings(); },
+    toast: function(m){ toast(m); },
+    nameOf: nameOf
+  };
+  window.atualizarNuvemRodape = function(){ var r = document.getElementById('rodape-txt'); if (r && window.nuvemTexto) r.textContent = 'Irrigua · ' + window.nuvemTexto() + '.'; };
+  if (/[?&]de=aviso/.test(location.search)) {
+    history.replaceState(null, '', location.pathname);
+    setTimeout(function(){ var el = document.querySelector('.panel.today'); if (!el) return; el.scrollIntoView({ behavior:'smooth', block:'start' }); el.classList.add('flash'); setTimeout(function(){ el.classList.remove('flash'); }, 1600); }, 250);
+  }
   if (location.hash === '#explorar') { history.replaceState(null, '', location.pathname); openSheet({ mode:'pick', q:'' }); }
 
   // app instalável e funcionando sem internet
@@ -1754,5 +1936,6 @@ html[data-theme=claro] .steps li{background:#F6F2E8}
   }
 })();
 </script>
+<script src="nuvem.js"></script>
 </body>
 </html>
