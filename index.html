@@ -436,7 +436,7 @@ html[data-theme=claro] .kv,html[data-theme=claro] .lemb{background:#F1ECDF}
 /* tudo regado */
 .allset{grid-column:1/-1;display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:22px;background:rgba(0,0,0,.22);color:#F5F1E3}
 html[data-theme=claro] .allset{background:#333A22}
-.allset h3{font-family:var(--serif);font-size:30px;font-weight:500;line-height:1.05;margin:0}
+.allset h3{font-family:var(--serif);font-size:26px;font-weight:500;line-height:1.15;margin:0}
 .allset h3 em{color:#E5ABA4;font-weight:400}
 .allset .sub{font-size:13px;opacity:.8;margin-top:-6px}
 .allset .lbl{color:#A9B98A}
@@ -502,7 +502,6 @@ html[data-theme=claro] .btn.early{border-color:#A5524A;color:#A5524A}
     <nav aria-label="Principal">
       <a href="./" class="on">Meu jardim</a>
       <button type="button" data-add>Explorar plantas</button>
-      <a href="conceito.html">Conceito</a>
     </nav>
     <span class="topacts">
     <span class="themeseg" role="group" aria-label="Tema" id="theme-btn"><button type="button" data-set-theme="claro" aria-label="Modo claro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg><span>Claro</span></button><button type="button" data-set-theme="verde" aria-label="Modo escuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span>Escuro</span></button></span>
@@ -1089,8 +1088,8 @@ html[data-theme=claro] .btn.early{border-color:#A5524A;color:#A5524A}
         '<div class="fs">' + g.slice(0, 3).map(function(c){ return c.cover ? '<img src="' + esc(c.cover) + '" alt="">' : '<span class="phi"></span>'; }).join('') + '</div>' +
         '<div class="nm">' + esc(names) + '</div></div>';
     }).join('');
-    return '<div class="allset"><h3>' + (watered ? 'Tudo regado.<br><em>Pode ir viver.</em>' : 'Nenhuma rega hoje.<br><em>Aproveita o dia.</em>') + '</h3>' +
-      '<div class="sub">' + all.length + (all.length === 1 ? ' planta em dia' : ' plantas em dia') + '</div>' +
+    return '<div class="allset"><h3>' + (watered ? 'Regas de hoje concluídas' : 'Nenhuma rega prevista para hoje') + '</h3>' +
+      '<div class="sub">' + (all.length === 1 ? 'A planta está em dia.' : 'As ' + all.length + ' plantas estão em dia.') + '</div>' +
       (rows ? '<span class="lbl">Próximas regas</span>' + rows : '') + '</div>';
   }
 
