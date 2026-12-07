@@ -11,7 +11,7 @@
 <link rel="icon" href="icone.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Irrigua">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
@@ -35,6 +35,9 @@ img{display:block}
 .muted{color:var(--sutil)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 header{background:var(--texto);color:#26331F;border-bottom:1px solid #E2DAD0;padding-top:env(safe-area-inset-top)}
+/* faixa da barra de status (app instalado): sempre oliva, sem degradê */
+header{position:relative}
+header::before{content:"";position:absolute;left:0;right:0;top:0;height:env(safe-area-inset-top);background:#333A22}
 header a,header a:hover{color:#26331F}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:28px;font-weight:600;letter-spacing:-.01em}
