@@ -6,6 +6,7 @@
 <title>Irrigua — Meu jardim</title>
 <meta name="description" content="Irrigua: seu jardim, com a rega de cada planta no tempo certo.">
 <meta name="theme-color" content="#333A22" id="meta-theme">
+<meta name="color-scheme" content="dark">
 <script>(function(){var t=null;try{t=localStorage.getItem("irrigua.tema");}catch(e){}var v=t==="verde"?"verde":"claro";document.documentElement.setAttribute("data-theme",v);var m=document.getElementById("meta-theme");if(m)m.setAttribute("content",v==="verde"?"#F5F1E3":"#333A22");})();</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icone.svg?v=2" type="image/svg+xml">
@@ -207,7 +208,7 @@ html[data-theme=claro] .sel{background:#F1ECDF;border-color:#D8D0BE}
 .pick::-webkit-scrollbar,.sheet::-webkit-scrollbar{width:8px}
 .pick::-webkit-scrollbar-track,.sheet::-webkit-scrollbar-track{background:transparent}
 .pick::-webkit-scrollbar-thumb,.sheet::-webkit-scrollbar-thumb{background:rgba(245,241,227,.28);border-radius:8px}
-header{color-scheme:light}
+header{color-scheme:dark}
 .fact-note{font-size:13px;color:var(--sutil);background:var(--sup);border-radius:16px;padding:12px 14px}
 /* aviso */
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,calc(100% + 48px + env(safe-area-inset-bottom)));visibility:hidden;opacity:0;z-index:60;display:flex;align-items:center;gap:14px;padding:10px 10px 10px 18px;min-height:56px;border-radius:999px;background:var(--texto);color:var(--oliva-esc);box-shadow:0 12px 30px rgba(0,0,0,.35);transition:transform .25s ease,opacity .2s ease,visibility 0s linear .25s;max-width:calc(100vw - 32px)}
@@ -289,7 +290,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 @media (prefers-reduced-motion:reduce){.just,.just *{animation:none!important}}
 
 /* ===== MODO CLARO (padrão) ===== */
-html[data-theme=claro]{color-scheme:light;
+html[data-theme=claro]{color-scheme:dark;
   --texto:#26331F; --sutil:#5F6447; --oliva-esc:#FBF9F2; --oliva-med:#E3E6D2;
   --sup:#FBF9F2; --sup2:#FFFDF8; --fundo:#EAE4D3; --linha:#E2DAD0; --linha2:#D3CAB6}
 html[data-theme=claro] body{background:#F3EFE4}
