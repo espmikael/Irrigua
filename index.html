@@ -293,7 +293,10 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 html[data-theme=claro]{color-scheme:dark;
   --texto:#26331F; --sutil:#5F6447; --oliva-esc:#FBF9F2; --oliva-med:#E3E6D2;
   --sup:#FBF9F2; --sup2:#FFFDF8; --fundo:#EAE4D3; --linha:#E2DAD0; --linha2:#D3CAB6}
-html[data-theme=claro] body{background:#F3EFE4}
+/* o iPhone (iOS 26) tinge a área do relógio com a cor de fundo do body: o body é oliva como o topo,
+   e o creme fica no conteúdo, de ponta a ponta */
+html[data-theme=claro] body{background:#333A22}
+html[data-theme=claro] main,html[data-theme=claro] footer{background:#F3EFE4;box-shadow:0 0 0 100vmax #F3EFE4;clip-path:inset(0 -100vmax)}
 html[data-theme=claro] a:hover{color:#A5524A}
 html[data-theme=claro] header{background:#333A22;color:#F5F1E3;border-bottom-color:#333A22}
 html[data-theme=claro] header a,html[data-theme=claro] header a:hover{color:#F5F1E3}
