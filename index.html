@@ -1642,7 +1642,7 @@ html[data-theme=claro] .btn.early{border-color:#A5524A;color:#A5524A}
     var demos = db.plants.length - mine.length;
     if (demos) out += '<div class="banner"><div class="t"><b>Você está vendo plantas de exemplo</b>Quando quiser montar o seu jardim, tire os exemplos num toque.</div>' +
       '<span class="row"><button class="btn plan" type="button" data-rmdemo>Remover exemplos</button></span></div>';
-    if (mine.length) {
+    if (mine.length && !(window.nuvemLogado && window.nuvemLogado())) {   // com conta, a nuvem já é o backup
       var ref = st.lastBackup || mine.map(function(p){ return p.created || iso(TODAY); }).sort()[0];
       var days = diff(TODAY, parse(ref) || TODAY);
       var snoozed = st.backupSnooze && diff(parse(st.backupSnooze) || TODAY, TODAY) > 0;

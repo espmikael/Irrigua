@@ -76,7 +76,7 @@
       }
       guardarSessao(r.corpo); nv.sinc = 0; nv.nuvemEm = null; salvarNv();
       form = false; modo = 'entrar'; estado = 'enviando'; tela();
-      return sincronizar(true).then(function () { prepararAjustes(); A.toast('Conectado à sua conta'); });
+      return sincronizar(true).then(function () { prepararAjustes(); A.refresh(); A.toast('Conectado à sua conta'); });
     }).catch(function () { erro = 'Sem conexão agora. Tente de novo mais tarde.'; tela(); });
   }
   function criar(em, senha) {
@@ -403,5 +403,5 @@
     if (document.visibilityState === 'visible' && (pendente || Date.now() - (nv.sinc || 0) > 60e3)) sincronizar();
   });
   tela();
-  if (logado()) setTimeout(sincronizar, 600);
+  if (logado()) { A.refresh(); setTimeout(sincronizar, 600); }
 })();
