@@ -35,9 +35,8 @@ img{display:block}
 .muted{color:var(--sutil)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 header{background:var(--texto);color:#26331F;border-bottom:1px solid #E2DAD0;padding-top:env(safe-area-inset-top)}
-/* faixa da barra de status (app instalado): sempre oliva, sem degradê */
-header{position:relative}
-header::before{content:"";position:absolute;left:0;right:0;top:0;height:env(safe-area-inset-top);background:#333A22}
+/* faixa da barra de status (app instalado): sempre oliva e fixa, sem degradê; o conteúdo não passa por baixo do relógio */
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:#333A22;z-index:80;pointer-events:none}
 header a,header a:hover{color:#26331F}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:28px;font-weight:600;letter-spacing:-.01em}
