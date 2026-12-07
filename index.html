@@ -7,7 +7,7 @@
 <meta name="description" content="Irrigua: seu jardim, com a rega de cada planta no tempo certo.">
 <meta name="theme-color" content="#333A22" id="meta-theme">
 <meta name="color-scheme" content="dark">
-<script>(function(){var t=null;try{t=localStorage.getItem("irrigua.tema");}catch(e){}var v=t==="verde"?"verde":"claro";document.documentElement.setAttribute("data-theme",v);var m=document.getElementById("meta-theme");if(m)m.setAttribute("content",v==="verde"?"#F5F1E3":"#333A22");})();</script>
+<script>(function(){var t=null;try{t=localStorage.getItem("irrigua.tema");}catch(e){}var v=t==="verde"?"verde":"claro";document.documentElement.setAttribute("data-theme",v);var m=document.getElementById("meta-theme");if(m)m.setAttribute("content","#333A22");})();</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icone.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -298,19 +298,20 @@ html[data-theme=claro]{color-scheme:dark;
 html[data-theme=claro] body{background:#333A22}
 html[data-theme=claro] main,html[data-theme=claro] footer{background:#F3EFE4;box-shadow:0 0 0 100vmax #F3EFE4;clip-path:inset(0 -100vmax)}
 html[data-theme=claro] a:hover{color:#A5524A}
-html[data-theme=claro] header{background:#333A22;color:#F5F1E3;border-bottom-color:#333A22}
-html[data-theme=claro] header a,html[data-theme=claro] header a:hover{color:#F5F1E3}
-html[data-theme=claro] nav a,html[data-theme=claro] nav button{color:#F5F1E3}
-html[data-theme=claro] nav a:hover,html[data-theme=claro] nav button:hover{background:rgba(255,255,255,.08);color:#F5F1E3}
-html[data-theme=claro] nav a.on,html[data-theme=claro] nav a.on:hover{background:#F5F1E3;color:#2A2F1B}
-html[data-theme=claro] header :focus-visible{outline-color:#F5F1E3}
-html[data-theme=claro] .brand .lf{fill:#A9B98A}
-html[data-theme=claro] .brand .vn{stroke:#333A22}
-html[data-theme=claro] .brand .dp{fill:#E5ABA4}
-html[data-theme=claro] .themeseg{border-color:rgba(245,241,227,.3)}
-html[data-theme=claro] .themeseg button{color:#F5F1E3}
-html[data-theme=claro] .themeseg button:hover{background:rgba(255,255,255,.08)}
-html[data-theme=claro] .themeseg button[aria-pressed=true]{background:#F5F1E3;color:#2A2F1B}
+html header{background:#333A22;color:#F5F1E3;border-bottom-color:#333A22}
+html[data-theme=verde] header{border-bottom-color:rgba(255,255,255,.08)}
+html header a,html header a:hover{color:#F5F1E3}
+html nav a,html nav button{color:#F5F1E3}
+html nav a:hover,html nav button:hover{background:rgba(255,255,255,.08);color:#F5F1E3}
+html nav a.on,html nav a.on:hover{background:#F5F1E3;color:#2A2F1B}
+html header :focus-visible{outline-color:#F5F1E3}
+html .brand .lf{fill:#A9B98A}
+html .brand .vn{stroke:#333A22}
+html .brand .dp{fill:#E5ABA4}
+html .themeseg{border-color:rgba(245,241,227,.3)}
+html .themeseg button{color:#F5F1E3}
+html .themeseg button:hover{background:rgba(255,255,255,.08)}
+html .themeseg button[aria-pressed=true]{background:#F5F1E3;color:#2A2F1B}
 html[data-theme=claro] h1 em,html[data-theme=claro] .st-due,html[data-theme=claro] .st-late,html[data-theme=claro] .fact .lbl,html[data-theme=claro] .room,html[data-theme=claro] .cares .due,html[data-theme=claro] .err{color:#A5524A}
 html[data-theme=claro] #hoje-data,html[data-theme=claro] #today-count{color:#A5524A!important}
 html[data-theme=claro] .st-ok,html[data-theme=claro] .thanks,html[data-theme=claro] .sugg b,html[data-theme=claro] .tip .serif{color:#4F6B2E!important}
@@ -706,7 +707,7 @@ html[data-theme=claro] .btn.early{border-color:#A5524A;color:#A5524A}
   function setTheme(v){
     document.documentElement.setAttribute('data-theme', v);
     try { localStorage.setItem('irrigua.tema', v); } catch (e) {}
-    var m = document.getElementById('meta-theme'); if (m) m.setAttribute('content', v === 'verde' ? '#F5F1E3' : '#333A22');
+    var m = document.getElementById('meta-theme'); if (m) m.setAttribute('content', '#333A22');
     paintThemeBtn();
   }
 
